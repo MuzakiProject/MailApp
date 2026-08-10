@@ -1,0 +1,9 @@
+.mainlayout{
+    display: flex;
+}
+.components{
+    padding: 1rem;
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+}

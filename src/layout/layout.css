@@ -1,9 +1,13 @@
-.mainlayout{
-    display: flex;
+.main-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    transition: grid-template-columns 0.3s ease;
 }
-.components{
-    padding: 1rem;
-    flex: 1;
-    min-width: 0;
-    overflow-y: auto;
+
+.sidebar-collapsed {
+  grid-template-columns: 85px 1fr;
+}
+
+.sidebar {
+  overflow: hidden;
 }

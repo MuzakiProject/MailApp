@@ -25,12 +25,6 @@ export default function MainLayout(components) {
   sidebarToggle.addEventListener('click', () => {
     mainLayout.classList.toggle('sidebar-collapsed');
     const isCollapsed = mainLayout.classList.contains('sidebar-collapsed');
-    const icon = BtnCollapse.querySelector('i');
-
-    Brand.style.display = isCollapsed ? 'none' : 'flex';
-    BtnCollapse.classList.toggle('mr-auto', isCollapsed);
-    icon.classList.toggle('fa-sidebar-flip', isCollapsed);
-    icon.classList.toggle('fa-sidebar', !isCollapsed);
 
     sidebarButtons.forEach(button => {
       button.classList.toggle('none', isCollapsed);

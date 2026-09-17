@@ -1,3 +1,5 @@
+import './sidebar.css';
+
 const sidearray = [
   {
     name: 'Inbox',
@@ -25,32 +27,122 @@ const template = document.createElement('template');
 const path = window.location.pathname;
 
 template.innerHTML = `
-  <aside class="sidebar shadow rounded-r-[10px] h-screen p-4 bg-[#f5f5f5]">
-    <div class="flex items-center">
-      <div class="brand flex">
-        <div class="w-[2.5rem] h-[2.5rem] rounded-[10px] border bg-gradient-to-t from-black to-gray-600 text-white flex justify-center items-center"><i class="fa-solid fa-envelope text-xl "></i></div>
-        <div class="ml-2">
-          <h2 class="sidebar-title font-medium"></h2>
-          <p class="text-sm text-gray-500 u-name"></p>
-        </div>
+ <aside class="sidebar h-screen overflow-hidden px-4 py-4">
+  <!-- Header -->
+  <div class="sidebar-header flex h-10 items-center">
+    <div class="brand flex min-w-0 items-center">
+      <div
+        class="
+          brand-icon
+          flex h-10 w-10 shrink-0 items-center justify-center
+          rounded-[10px]
+          bg-gradient-to-t from-black to-gray-600
+          text-white
+        "
+      >
+        <i class="fa-solid fa-envelope text-xl"></i>
       </div>
-      <div class="ml-auto collapse-btn">
-        <button data-sidebar-toggle class="w-[2rem] aspect-square rounded bg-white text-black flex justify-center items-center cursor-pointer">
-          <i class="fa-solid fa-sidebar text-xl font-light"></i>
-        </button>
+
+      <div class="brand-text ml-3 min-w-0">
+        <h2 class="sidebar-title truncate font-medium"></h2>
+        <p class="u-name truncate text-sm text-gray-500"></p>
       </div>
     </div>
-    <div class="flex flex-col justify-between h-[95%]">
-      <ul class="mt-[1.5rem]">
+
+    <button
+      data-sidebar-toggle
+      type="button"
+      class="
+        collapse-btn
+        ml-auto
+        flex h-8 w-8 shrink-0
+        cursor-pointer
+        items-center justify-center
+        rounded-md
+        bg-white
+        text-black
+        transition
+        hover:bg-gray-100
+      "
+    >
+      <i class="fa-solid fa-sidebar text-lg"></i>
+    </button>
+  </div>
+
+  <!-- Content -->
+  <div class="sidebar-content flex h-[calc(100vh-4rem)] flex-col justify-between pt-6">
+    
+    <!-- Menu -->
+    <ul class="space-y-1">
       ${sidearray.map(i => `
-        <li><a href="${i.link}"><button class="btn btn-sidebar mb-[0.5rem] ${path === i.link ? 'bg-white shadow-btn hover:bg-gray-50' : 'bg-[#f5f5f5] hover:bg-white'} transition text-black"><i class="${i.icon} mr-[0.3rem] text-gray-600"></i> <span class="sidebar-item-text">${i.name}</span></button></a></li>
-        `).join('')}
-      </ul>
-      <ul class="border-t pt-[0.8rem] border-gray-300">
-        <li><button class="btn btn-sidebar mb-[0.5rem] bg-[#f5f5f5] hover:bg-white transition text-black"><i class="fa-solid fa-user mr-[0.3rem] text-gray-600"></i> <span class="sidebar-item-text pf-name"></span></button></li>
-      </ul>
-    </div>
-  </aside>
+        <li>
+          <a
+            href="${i.link}"
+            class="
+              sidebar-link
+              flex h-11 w-full items-center
+              rounded-lg
+              px-3
+              transition
+              ${
+                path === i.link
+                  ? 'bg-white shadow-btn'
+                  : 'hover:bg-white'
+              }
+            "
+          >
+            <span
+              class="
+                sidebar-icon
+                flex w-6 shrink-0
+                items-center justify-center
+                text-gray-600
+              "
+            >
+              <i class="${i.icon}"></i>
+            </span>
+
+            <span class="sidebar-item-text ml-3 whitespace-nowrap">
+              ${i.name}
+            </span>
+          </a>
+        </li>
+      `).join('')}
+    </ul>
+
+    <!-- Profile -->
+    <ul class="border-t border-gray-300 pt-3">
+      <li>
+        <button
+          type="button"
+          class="
+            sidebar-link
+            flex h-11 w-full items-center
+            rounded-lg
+            px-3
+            text-left
+            transition
+            hover:bg-white
+          "
+        >
+          <span
+            class="
+              sidebar-icon
+              flex w-6 shrink-0
+              items-center justify-center
+              text-gray-600
+            "
+          >
+            <i class="fa-solid fa-user"></i>
+          </span>
+
+          <span class="sidebar-item-text pf-name ml-3 whitespace-nowrap"></span>
+        </button>
+      </li>
+    </ul>
+
+  </div>
+</aside>
 `;
 
 export default function Sidebar() {
